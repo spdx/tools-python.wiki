@@ -37,7 +37,7 @@ Besides the main project tasks, some additional work was done: adding full licen
 ### License Expression Support
 
 This library lacks the capability to parse complex license expressions. It is just posible to parse expressions with a unique operator (`AND` or `OR`), but not either any combination of them or `WITH` exceptions.
-This additional work consists in integrating the [license-expression](https://github.com/nexB/license-expression) library to add full support for license expressions.
+This additional work consists in integrating the [license-expression](https://github.com/nexB/license-expression) library to add full support for license expressions. This work is not finished yet.
 
 **Related Pull Request:** https://github.com/spdx/tools-python/pull/111
 
@@ -66,9 +66,9 @@ Due to an explicit creation of a `Version` object in a default paramenter method
 
 ---
 
-### *rdflib* objects are being store in SPDX models
+### *rdflib* objects are being stored in SPDX models
 
-When parsing RDF documents, some fields were being stored as `rdflib` (library used to parse RDF files) objects. This was causing difficulties when converting from RDF to other formats. Now all information from RDF files is store as Python types or this library models.
+When parsing RDF documents, some fields were being stored as `rdflib` (library used to parse RDF files) objects. This was causing difficulties when converting from RDF to other formats. Now all information from RDF files is stored as Python types or this library models.
 
 **Related issue:** https://github.com/spdx/tools-python/issues/91
 
@@ -78,7 +78,7 @@ When parsing RDF documents, some fields were being stored as `rdflib` (library u
 
 ### Section *artifactOf* is not completely supported by RDF parsers and writers
 
-RDF parsers do not handle the `projectUri` field, which is part of the `artifactOf` section and writers do not even write the whole `artifactOf` section.
+RDF parsers do not handle the `projectUri` field, which is part of the `artifactOf` section and writers do not even write the whole `artifactOf` section. This work is not finished yet.
 
 **Related issue:** https://github.com/spdx/tools-python/issues/104
 
