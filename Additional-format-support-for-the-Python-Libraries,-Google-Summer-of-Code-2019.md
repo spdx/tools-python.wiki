@@ -2,17 +2,17 @@
 
 SPDX is an open standard for conveying components, licenses and copyrights information of software in a human-and-machine readable, unambiguous way.
 
-For SPDX to do that, SPDX community has developed some collaterals such as the SPDX specification, programing languages tools, among others.
+SPDX community has developed some collaterals such as the SPDX specification, programing languages tools, among others.
 
 As part of the programing languages tools, there is a Python tool that allows its users to write and read SPDX documents represented in two formats: RDF/XML and tag/value.
 
 This Google Summer of Code 2019 project consists in extending the format support to include JSON, YAML and XML formats.
 
-The eventual wide range of formats to interchange SPDX documents will make easy and painless their adoption due to they would fit more and more development communities habits and guidelines. This will help to spread the standard, leading SPDX to reach its goals.
+The eventual wide range of formats to interchange SPDX documents will make easy and painless their adoption because they would fit more and more development communities habits and guidelines. This will help to spread the standard, leading SPDX to reach its goals.
 
 ## Work Summary
 
-To fufill the project goals, three main components had to be implemented: parsers, builders and writers. Since this project consisted in extending an already available capability (parsing and creating SPDX documents), every piece of code was intended to fit the established code styles.
+To achieve the project goals, three main components had to be implemented: parsers, builders and writers. Since this project consisted in extending an already available capability (parsing and creating SPDX documents), every piece of code was intended to fit the established code styles.
 
 Parsers are responsible for taking the information from format-specific files and doing some shallow validations, such as presence or absence of required fields.
 
@@ -36,7 +36,7 @@ Besides the main project tasks, some additional work was done: adding full licen
 
 ### License Expression Support
 
-This library lacks the capability to parse complex license expressions. It is just posible to parse expressions with a unique operator (`AND` or `OR`), but not either any combination of them or `WITH` exceptions.
+This library lacks the capability to parse complex license expressions. It is just posible to parse expressions with a unique operator (`AND` or `OR`), but not any combination of them or `WITH` exceptions.
 This additional work consists in integrating the [license-expression](https://github.com/nexB/license-expression) library to add full support for license expressions. This work is not finished yet.
 
 **Related Pull Request:** https://github.com/spdx/tools-python/pull/111
