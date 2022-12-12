@@ -1,0 +1,1 @@
+# How to migrate from 0.6.1 to 0.7.0
