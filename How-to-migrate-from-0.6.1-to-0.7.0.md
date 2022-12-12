@@ -1,6 +1,7 @@
 ## Below is a (non-exhaustive) overview of changes in the new release that might require adjustments during migration:
 
-Refactoring
+### Changes concerning naming
+
 - The class `Algorithm` was renamed to `Checksum`
 - The classes `License`, `LicenseConjunction`, `LicenseDisjunction`, `ExtractedLicense` were moved to a separate file `license.py` 
 
@@ -8,7 +9,7 @@ Refactoring
 - Checksum fields in `File` and `Package` were renamed from `chk_sum`/`check_sum` to `checksum`
 
 
-Structure
+### Changes concerning structure
 - Files are saved at document-level. To map a file belonging to a package you need to add a `CONTAINS` relationship, e.g.
 instead of adding the file to the package
 ```
