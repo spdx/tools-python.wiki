@@ -5,6 +5,7 @@ Refactoring
 - The classes `License`, `LicenseConjunction`, `LicenseDisjunction`, `ExtractedLicense` were moved to a separate file `license.py` 
 
   -> imports need to be adapted, e.g. `from spdx.document import License` to `from spdx.license import License`
+- Checksum fields in `File` and `Package` were renamed from `chk_sum`/`check_sum` to `checksum`
 
 
 Structure
