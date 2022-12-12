@@ -5,6 +5,8 @@
 - The class `Algorithm` was renamed to `Checksum`
 - Checksum fields in `File` and `Package` were renamed from `chk_sum`/`check_sum` to `checksum`
 
+
+
 ### Changes concerning repository structure
 - The classes `License`, `LicenseConjunction`, `LicenseDisjunction`, `ExtractedLicense` were moved to a separate file `license.py` 
 
@@ -24,3 +26,24 @@ doc.add_file(file_entry)
 relationship = Relationship(package.spdx_id + " CONTAINS " + file_entry.spdx_id)
 doc.add_relationship(relationship)
 ```
+- Enums for `ChecksumAlgorithm`, `FileTypes` and `RelationshipType` were introduced.
+   - To build a `Checksum` object you need to use a `ChecksumAlgorithm` object as `identifier`, e.g.
+   ```
+   from spdx.checksum import ChecksumAlgorithm
+   from spdx.checksum import Checksum
+
+   new_checksum = Checksum(identifier=ChecksumAlgorithm.SHA1, value="85ed0817af83a24ad8da68c2b5094de69833983c")
+   ```
+
+   - To build a file with valid file types use a `FileType` object
+   ```
+   from spdx.file import File
+   from spdx.file import FileType
+
+   file = File('./some/path/tofile')   
+   file.spdx_id = 'SPDXRef-File'
+   file.file_types = [FileType.OTHER]
+
+   ```
+  
+Further examples on how to build a valid document can be found in the provided test files, e.g. `tests/test_document.py`.
