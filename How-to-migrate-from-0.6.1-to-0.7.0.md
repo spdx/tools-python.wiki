@@ -3,13 +3,16 @@
 ### Changes concerning naming
 
 - The class `Algorithm` was renamed to `Checksum`
+- Checksum fields in `File` and `Package` were renamed from `chk_sum`/`check_sum` to `checksum`
+
+### Changes concerning repository structure
 - The classes `License`, `LicenseConjunction`, `LicenseDisjunction`, `ExtractedLicense` were moved to a separate file `license.py` 
 
   -> imports need to be adapted, e.g. `from spdx.document import License` to `from spdx.license import License`
-- Checksum fields in `File` and `Package` were renamed from `chk_sum`/`check_sum` to `checksum`
+- the function `calc_verif_code` was moved from `package.py` to `utils.py`
 
 
-### Changes concerning structure
+### Changes concerning the data model
 - Files are saved at document-level. To map a file belonging to a package you need to add a `CONTAINS` relationship, e.g.
 instead of adding the file to the package
 ```
