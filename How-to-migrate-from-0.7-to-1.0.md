@@ -1,12 +1,30 @@
 Below is an overview of changes in the new release. Keep in mind that the whole codebase has gotten a total makeover, so please do not expect things to work out of the box with your 0.7 code.
 
 ## Data Model
-All data model classes can now be found in `src/spdx/model`. All methods contained in model classes have been removed (except for auto-generated `@dataclass` methods like `__eq__()`) in favor of working directly on the class properties. For example, instead of `document.add_annotation(my_annotation)` use `document.annotations = document.annotations + [my_annotation]`.*  
+All data model classes can now be found in `src/spdx/model`. All methods contained in model classes have been removed (except for auto-generated `@dataclass` methods like `__eq__()`) in favor of working directly on the class properties. For example, instead of
+```python
+document.add_annotation(my_annotation)
+```
+use*
+```
+document.annotations = document.annotations + [my_annotation]
+```
 For validation purposes, a new validation layer has been introduced, see the corresponding section below.  
 Many properties have undergone a renaming and/or type change to better fit the specification names and types. Take special note of the following:
 - Licenses and license expressions are now handled by the [`license-expression`](https://github.com/nexB/license-expression) package.
-  - Example: `LicenseConjunction(License.from_identifier("Apache-2.0"), License.from_identifier("BSD-2-Clause"))` is now `get_spdx_licensing().parse("Apache-2.0 and BSD-2-Clause")`
-- The constructor for `Relationship` no longer parses the relationship properties from a relationship string.
+  - Example: 
+  ```python
+  LicenseConjunction(License.from_identifier("Apache-2.0"), License.from_identifier("BSD-2-Clause"))
+  ```
+  is now
+  ```python
+  get_spdx_licensing().parse("Apache-2.0 and BSD-2-Clause")
+  ```
+- The constructor for `Relationship` no longer parses the relationship properties from a relationship string but uses the regular form
+  ```python
+  def __init__(self, spdx_element_id: str, relationship_type: RelationshipType,
+               related_spdx_element_id: Union[str, SpdxNone, SpdxNoAssertion], comment: Optional[str] = None)
+  ```
 - `relationship_type` is now of type `RelationshipType`.
 - `license_info_from_files`, `license_info_in_file` and `license_info_in_snippet` are now always lists (for example `[NoAssertion()]`).
 - `attribution_texts` is now a list.
