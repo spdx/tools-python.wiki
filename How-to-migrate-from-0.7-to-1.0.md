@@ -38,7 +38,7 @@ https://docs.google.com/spreadsheets/d/1M1MH6ywvo2CbDBvGkUvnuOmXzSACdEpc_OLEeg45
 
 ## Validation
 The validation of correct Python types is now ensured by runtime type checks when fields are set or retrieved. The reference for the correct type of a field is the type hint in the class definition it belongs to.  
-The validation of concordance with the SPDX specification has been separated into its own layer found in `src/spdx/validation`. Entry point is the `validate_full_spdx_document()` method. Validation methods now return a list of `ValidationMessage` objects which consist of a `validation_message` String describing the invalidity and a `Context` object which helps pinpointing the location of the invalidity.
+The validation of conformity with the SPDX specification has been separated into its own layer found in `src/spdx/validation`. Entry point is the `validate_full_spdx_document()` method. Validation methods now return a list of `ValidationMessage` objects which consist of a `validation_message` String describing the invalidity and a `Context` object which helps pinpointing the location of the invalidity.
 
 
 ## Parsing/Writing
