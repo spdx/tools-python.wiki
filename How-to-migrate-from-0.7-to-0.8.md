@@ -32,7 +32,7 @@ Many properties have undergone a renaming and/or type change to better fit the s
 - `Review` has been removed (use `Annotation` with `annotation_type = AnnotationType.REVIEW` instead).
 - `verif_code` and `verif_exc_files` have been combined into a single class `PackageVerificationCode`.
 
-For a full overview have a look at this [spreadsheet](files/migration_overview.ods) or this [pdf](files/migration_overview.pdf) which compares the names, types and imports of all fields in the 0.7 and 1.0 versions.
+For a full overview have a look at this [spreadsheet](files/migration_overview.ods) or this [pdf](files/migration_overview.pdf) which compares the names, types and imports of all fields in the 0.7 and 0.8 versions.
 
 
 
