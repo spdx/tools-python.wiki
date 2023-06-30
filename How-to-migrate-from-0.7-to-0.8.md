@@ -11,7 +11,7 @@ document.annotations = document.annotations + [my_annotation]
 ```
 For validation purposes, a new validation layer has been introduced, see the corresponding section below.  
 Many properties have undergone a renaming and/or type change to better fit the specification names and types. Take special note of the following:
-- Licenses and license expressions are now handled by the [`license-expression`](https://github.com/nexB/license-expression) package.
+- The SPDX license list and license expressions are now handled by the [`license-expression`](https://github.com/nexB/license-expression) package.
   Example: 
   ```python
   LicenseConjunction(License.from_identifier("Apache-2.0"), License.from_identifier("BSD-2-Clause"))
