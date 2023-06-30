@@ -26,7 +26,7 @@ Many properties have undergone a renaming and/or type change to better fit the s
                related_spdx_element_id: Union[str, SpdxNone, SpdxNoAssertion], comment: Optional[str] = None)
   ```
 - `relationship_type` is now of type `RelationshipType`.
-- `license_info_from_files`, `license_info_in_file` and `license_info_in_snippet` are now always lists (for example `[NoAssertion()]`).
+- `license_info_from_files`, `license_info_in_file` and `license_info_in_snippet` are now always lists (for example `[SpdxNoAssertion()]`).
 - `attribution_texts` is now a list.
 - `Person`, `Organization` and `Tool` have been combined into `Actor`, which has a property `actor_type`.
 - `Review` has been removed (use `Annotation` with `annotation_type = AnnotationType.REVIEW` instead).
