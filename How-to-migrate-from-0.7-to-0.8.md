@@ -1,4 +1,4 @@
-Below is an overview of changes in the new release. Keep in mind that the whole codebase has gotten a total makeover, so please do not expect things to work out of the box with your 0.7 code.
+_``_Below is an overview of changes in the new release. Keep in mind that the whole codebase has gotten a total makeover, so please do not expect things to work out of the box with your 0.7 code.
 
 ## Data Model
 All data model classes can now be found in `src/spdx/model`. All methods contained in model classes have been removed (except for auto-generated `@dataclass` methods like `__eq__()`) in favor of working directly on the class properties. For example, instead of
